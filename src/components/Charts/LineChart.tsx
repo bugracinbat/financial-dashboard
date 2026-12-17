@@ -1,18 +1,12 @@
+import type { ChartData, ChartOptions } from "chart.js";
 import { lazy, Suspense } from "react";
 import "./ChartConfig";
 
 const Line = lazy(() => import("react-chartjs-2").then(module => ({ default: module.Line })));
 
 interface LineChartProps {
-  data: {
-    labels: string[];
-    datasets: Array<{
-      label: string;
-      data: number[];
-      [key: string]: any;
-    }>;
-  };
-  options: Record<string, any>;
+  data: ChartData<"line", number[], string>;
+  options: ChartOptions<"line">;
 }
 
 const ChartLoader = () => (
