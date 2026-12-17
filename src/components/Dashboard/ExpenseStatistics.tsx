@@ -1,3 +1,4 @@
+import type { ChartData, ChartOptions } from "chart.js";
 import { lazy, Suspense } from "react";
 import { BellIcon } from "@heroicons/react/24/outline";
 
@@ -12,8 +13,8 @@ interface ExpenseCategory {
 }
 
 interface ExpenseStatisticsProps {
-  data: any;
-  options: any;
+  data: ChartData<"doughnut", number[], string>;
+  options: ChartOptions<"doughnut">;
   categories: ExpenseCategory[];
   totalAmount: number;
   animationDelay?: string;

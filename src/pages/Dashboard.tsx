@@ -1,3 +1,4 @@
+import type { TooltipItem } from "chart.js";
 import { useState, lazy, Suspense } from "react";
 
 // Import loading skeletons and progressive loader
@@ -296,8 +297,8 @@ const chartOptions = {
       displayColors: true,
       usePointStyle: true,
       callbacks: {
-        label: function(context: { dataset: { label: string }, parsed: { y: number } }) {
-          return context.dataset.label + ': $' + context.parsed.y;
+        label: function(context: TooltipItem<"line">) {
+          return (context.dataset.label ?? "Amount") + ': $' + context.parsed.y;
         }
       }
     },

@@ -1,10 +1,11 @@
+import type { ChartData, ChartOptions } from "chart.js";
 import { lazy, Suspense } from "react";
 
 const LineChart = lazy(() => import("../Charts/LineChart"));
 
 interface BalanceHistoryProps {
-  data: any;
-  options: any;
+  data: ChartData<"line", number[], string>;
+  options: ChartOptions<"line">;
   animationDelay?: string;
 }
 

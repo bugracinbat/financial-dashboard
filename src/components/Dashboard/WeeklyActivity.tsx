@@ -1,11 +1,12 @@
+import type { ChartData, ChartOptions } from "chart.js";
 import { lazy, Suspense } from "react";
 import { ArrowTrendingUpIcon } from "@heroicons/react/24/outline";
 
 const LineChart = lazy(() => import("../Charts/LineChart"));
 
 interface WeeklyActivityProps {
-  data: any;
-  options: any;
+  data: ChartData<"line", number[], string>;
+  options: ChartOptions<"line">;
   activityPeriod: string;
   onPeriodChange: (period: string) => void;
   animationDelay?: string;
