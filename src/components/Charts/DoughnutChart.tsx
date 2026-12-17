@@ -1,17 +1,12 @@
+import type { ChartData, ChartOptions } from "chart.js";
 import { lazy, Suspense } from "react";
 import "./ChartConfig";
 
 const Doughnut = lazy(() => import("react-chartjs-2").then(module => ({ default: module.Doughnut })));
 
 interface DoughnutChartProps {
-  data: {
-    labels: string[];
-    datasets: Array<{
-      data: number[];
-      [key: string]: any;
-    }>;
-  };
-  options: Record<string, any>;
+  data: ChartData<"doughnut", number[], string>;
+  options: ChartOptions<"doughnut">;
 }
 
 const ChartLoader = () => (
