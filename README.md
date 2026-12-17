@@ -1,10 +1,17 @@
 # WealthWave - Smart Financial Dashboard
 
-A modern, high-performance financial dashboard built with React, TypeScript, and cutting-edge web technologies. WealthWave provides an enterprise-grade user experience with comprehensive accessibility, smart insights, and intuitive financial management tools.
+A React and TypeScript financial dashboard prototype that explores route-based code splitting, data visualization, loading and error states, and keyboard accessibility. It is a portfolio UI, not a production financial service.
 
 [🚀 Live Demo](https://bugracinbat.github.io/financial-dashboard/)
 
 ![WealthWave Dashboard Screenshot](./screenshot.png)
+
+## Engineering overview
+
+- `src/App.tsx` uses React.lazy and Suspense to split page routes and provide loading fallbacks, with a top-level error boundary and toast provider.
+- `src/components/AccessibilityEnhancements.tsx` implements a skip link, an aria-live region and keyboard focus handling for dialogs.
+- `src/hooks/usePerformanceMonitor.ts` observes browser performance entries and logs metrics during development.
+- The npm scripts support linting and production builds. Automated accessibility checks, regression tests and reproducible performance measurements are recommended next steps.
 
 ## ✨ Key Features
 
@@ -23,11 +30,10 @@ A modern, high-performance financial dashboard built with React, TypeScript, and
 
 ### ⚡ **Performance Optimized**
 - Code splitting with lazy-loaded components
-- Optimized bundle size (~219KB gzipped)
 - Skeleton loading screens for better perceived performance
 - Real-time performance monitoring in development
 
-### ♿ **Accessibility First (WCAG 2.1 AA)**
+### ♿ **Accessibility features (conformance not independently audited)**
 - Screen reader support with ARIA labels
 - Keyboard navigation with shortcuts
 - Skip links and focus management
@@ -146,11 +152,7 @@ npm run lint     # Run ESLint
 npm run build
 ```
 
-**Build Output:**
-- Main bundle: ~66KB gzipped
-- Chart components: Separate chunk
-- Page components: Individual chunks
-- Vendor libraries: Optimized chunks
+Inspect the generated build output to measure chunk sizes for the current revision.
 
 ## 🌐 Deployment
 
@@ -223,14 +225,9 @@ The project is configured for GitHub Pages deployment with proper base path hand
 - **Safari** 14+
 - **Edge** 90+
 
-## 📊 Bundle Analysis
+## Bundle analysis
 
-| Component | Size (gzipped) |
-|-----------|----------------|
-| Main bundle | ~66KB |
-| Chart components | ~16KB |
-| Page routes | ~4-17KB each |
-| Vendor libraries | ~65KB |
+Run `npm run build` to inspect the current output sizes; no independently verified benchmark is provided here.
 
 ## 🤝 Contributing
 
@@ -264,7 +261,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 - **Design**: Inspired by modern fintech applications
 - **Icons**: [Heroicons](https://heroicons.com/)
 - **Charts**: [Chart.js](https://www.chartjs.org/)
-- **Accessibility**: Following WCAG 2.1 AA guidelines
+- **Accessibility**: Designed with accessibility in mind; formal conformance has not been established
 - **Performance**: Optimized for Core Web Vitals
 
 ## 📞 Support
@@ -275,4 +272,4 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ---
 
-**Built with ❤️ for the modern web** • **Accessibility-first** • **Performance-optimized** • **Production-ready**
+**Built with ❤️ for the modern web** • **Accessibility-first** • **Performance-optimized** • **Portfolio prototype**
