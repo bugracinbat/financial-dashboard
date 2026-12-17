@@ -1,84 +1,42 @@
 import { useEffect } from 'react';
-
-interface PerformanceMetrics {
-  loadTime: number;
-  domContentLoaded: number;
-  firstContentfulPaint?: number;
-  largestContentfulPaint?: number;
-}
+import { getNavigationTimings } from '../utils/navigationTimings';
 
 export function usePerformanceMonitor() {
   useEffect(() => {
-    // Track performance metrics
+    if (!import.meta.env.DEV || typeof PerformanceObserver === 'undefined') return;
+
     const observer = new PerformanceObserver((list) => {
-      const entries = list.getEntries();
-      
-      entries.forEach((entry) => {
+      for (const entry of list.getEntries()) {
         if (entry.entryType === 'navigation') {
-          const navEntry = entry as PerformanceNavigationTiming;
-          const metrics: PerformanceMetrics = {
-            loadTime: navEntry.loadEventEnd - navEntry.loadEventStart,
-            domContentLoaded: navEntry.domContentLoadedEventEnd - navEntry.domContentLoadedEventStart,
-          };
-          
-          // Log metrics in development
-          if (import.meta.env.DEV) {
-            console.log('Performance Metrics:', metrics);
-          }
+          console.debug('Navigation timings (ms):', getNavigationTimings(entry as PerformanceNavigationTiming));
+        } else if (entry.entryType === 'paint' || entry.entryType === 'largest-contentful-paint') {
+          console.debug(`${entry.name || entry.entryType} (ms):`, entry.startTime);
         }
-        
-        if (entry.entryType === 'paint') {
-          const paintEntry = entry as PerformancePaintTiming;
-          if (import.meta.env.DEV) {
-            console.log(`${paintEntry.name}:`, paintEntry.startTime);
-          }
-        }
-        
-        if (entry.entryType === 'largest-contentful-paint') {
-          const lcpEntry = entry as PerformanceEntry;
-          if (import.meta.env.DEV) {
-            console.log('Largest Contentful Paint:', lcpEntry.startTime);
-          }
-        }
-      });
+      }
     });
 
-    // Observe different performance entry types
-    try {
-      observer.observe({ entryTypes: ['navigation', 'paint', 'largest-contentful-paint'] });
-    } catch (e) {
-      // Fallback for browsers that don't support all entry types
+    // Subscribe independently: unsupported entry types must not disable others.
+    for (const type of ['navigation', 'paint', 'largest-contentful-paint']) {
+      if (PerformanceObserver.supportedEntryTypes?.includes(type) === false) continue;
       try {
-        observer.observe({ entryTypes: ['navigation', 'paint'] });
-      } catch (e) {
-        console.warn('Performance Observer not supported');
+        observer.observe({ type, buffered: true });
+      } catch {
+        // Older browsers may not support this measurement.
       }
     }
 
-    // Track Core Web Vitals
-    if ('web-vital' in window) {
-      // This would integrate with a real web vitals library
-      // For now, we'll just log basic metrics
-    }
-
-    return () => {
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 }
 
-// Hook for component-level performance tracking
+// Measures time mounted, not React render duration. Use the React Profiler
+// when investigating render cost.
 export function useComponentPerformance(componentName: string) {
   useEffect(() => {
+    if (!import.meta.env.DEV) return;
     const startTime = performance.now();
-    
     return () => {
-      const endTime = performance.now();
-      const renderTime = endTime - startTime;
-      
-      if (import.meta.env.DEV && renderTime > 16) {
-        console.warn(`${componentName} took ${renderTime.toFixed(2)}ms to render (>16ms)`);
-      }
+      console.debug(`${componentName} mounted for ${(performance.now() - startTime).toFixed(2)}ms`);
     };
-  });
+  }, [componentName]);
 }
