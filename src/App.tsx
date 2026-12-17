@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import ErrorBoundary from "./components/ErrorBoundary";
 import PageTransition from "./components/PageTransition";
@@ -34,10 +34,10 @@ const PageLoader = () => (
   </div>
 );
 
-const getPageLoader = (pathname: string) => {
-  if (pathname === '/') return <DashboardLoader />;
-  return <PageLoader />;
-};
+function RouteLoadingFallback() {
+  const { pathname } = useLocation();
+  return pathname === '/' ? <DashboardLoader /> : <PageLoader />;
+}
 
 function AppContent() {
   usePerformanceMonitor();
@@ -48,7 +48,7 @@ function AppContent() {
       <MainLayout>
         <main id="main-content" tabIndex={-1}>
           <PageTransition>
-            <Suspense fallback={getPageLoader(window.location.pathname)}>
+            <Suspense fallback={<RouteLoadingFallback />}>
               <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/transactions" element={<Transactions />} />
